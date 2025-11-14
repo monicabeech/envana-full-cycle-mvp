@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  ===========
+  Envana Global Styles (safe version)
+  Uses only:
+    - envana-bg
+    - envana-ink
+    - envana-muted
+    - envana-line
+    - envana-card
+  + built-in Tailwind dark colors (no envana-dark-* needed)
+  ===========
+*/
+
+/* Page background + base text */
+body {
+  @apply bg-envana-bg text-envana-ink antialiased;
+}
+
+/* Secondary text */
+.text-muted-foreground {
+  @apply text-envana-muted;
+}
+
+/* Generic card class 
+   (React <Card> component may also add its own classes)
+*/
+.card {
+  @apply rounded-2xl border border-envana-line bg-envana-card shadow-sm;
+}
+
+.card-content {
+  @apply p-4 md:p-6;
+}
+
+/* KPI card hover styles */
+.kpi-card {
+  @apply cursor-pointer transition transform bg-envana-card 
+         hover:shadow-md hover:-translate-y-0.5;
+}
+
+/* Selected KPI highlight (thin coral border, assuming envana-accent exists) */
+.kpi-selected {
+  @apply border-2 border-envana-accent;
+}
+
+/* Dark mode support using built-in Tailwind colors 
+   (no custom envana-dark-* classes here) */
+.dark body {
+  @apply bg-slate-900 text-white;
+}
+
+.dark .card {
+  @apply bg-slate-900 border-slate-700 text-white;
+}
+
+.dark .text-muted-foreground {
+  @apply text-slate-400;
+}
+
+/* Utility: soft divider line */
+.divider {
+  @apply border-b border-envana-line;
+}
+
+/* Tabs styling override to feel more SaaS */
+.tab-pill {
+  @apply px-3 py-1 rounded-full text-sm font-medium transition;
+}
+
+.tab-pill-active {
+  @apply bg-envana-accent text-white shadow-sm;
+}
+
+.tab-pill-inactive {
+  @apply bg-white text-envana-muted border border-envana-line hover:bg-envana-accent-soft;
+}
+
+/* Legacy .tab helpers mapped to pill styles */
+.tab {
+  @apply tab-pill tab-pill-inactive;
+}
+
+.tab-active {
+  @apply tab-pill-active;
+}
+
+/* Simple slide/fade animation for detail panels */
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-fade {
+  animation: slideFade 0.25s ease-out;
+}
